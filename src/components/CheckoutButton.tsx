@@ -11,6 +11,7 @@ interface CheckoutButtonProps {
 
 export function CheckoutButton({ priceKey, children, className }: CheckoutButtonProps) {
   const [loading, setLoading] = useState(false);
+  const [voucherUnavailable, setVoucherUnavailable] = useState(false);
 
   const handleClick = async () => {
     setLoading(true);
@@ -22,7 +23,10 @@ export function CheckoutButton({ priceKey, children, className }: CheckoutButton
       });
 
       const data = await res.json();
-      if (data.url) {
+      if (data.code === "VOUCHER_UNAVAILABLE" && priceKey.startsWith("voucher_")) {
+        setVoucherUnavailable(true);
+        setLoading(false);
+      } else if (data.url) {
         window.location.href = data.url;
       } else {
         alert("Something went wrong. Please try again.");
@@ -34,6 +38,7 @@ export function CheckoutButton({ priceKey, children, className }: CheckoutButton
     }
   };
 
+  if (voucherUnavailable) return <a href="mailto:hello@streamtoday.co.uk?subject=Family%20Keepsake%20Voucher%20Enquiry" className={className}>Online voucher checkout unavailable. Enquire with the studio.</a>;
   return (
     <button
       onClick={handleClick}

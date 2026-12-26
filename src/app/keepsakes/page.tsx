@@ -201,7 +201,7 @@ export default function KeepsakesPage() {
             <span className="text-amber-400">Buy a voucher.</span>
           </h2>
           <p className="text-lg text-red-200 max-w-xl mx-auto mb-10">
-            Delivered by email in minutes. Valid for 12 months. Print it, wrap it, put it under the tree.
+            Printable email gift voucher, valid for 12 months from purchase. Contact the studio for delivery details.
           </p>
           <Link href="/keepsakes/voucher" className="inline-flex items-center px-8 py-4 bg-amber-600 hover:bg-amber-700 text-white font-black uppercase tracking-widest transition-all rounded-sm">
             Buy a Gift Voucher
