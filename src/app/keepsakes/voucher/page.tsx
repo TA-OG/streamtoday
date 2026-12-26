@@ -4,10 +4,12 @@ import { Footer } from "@/components/sections/Footer";
 import { Gift, Mail, Clock, Check, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { CheckoutButton } from "@/components/CheckoutButton";
+import { voucherSalesEnabled } from "@/lib/keepsakes/voucher-policy";
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Gift Voucher | Family Keepsake Recording Session | Nottingham",
-  description: "Buy a Family Keepsake recording session as a gift voucher. Delivered instantly by email. Valid for 12 months. From £150. Nottingham Lace Market studio.",
+  description: "Buy a Family Keepsake recording session as a gift voucher. Email gift voucher. Valid for 12 months. From £150. Nottingham Lace Market studio.",
   alternates: { canonical: "/keepsakes/voucher" },
 };
 
@@ -18,7 +20,7 @@ const vouchers = [
     price: "150",
     features: [
       "Valid for 12 months from purchase",
-      "Delivered instantly by email",
+      "Email delivery once payment is confirmed",
       "Printable gift card included",
       "Recipient books their own date",
       "Fully transferable to someone else",
@@ -30,7 +32,7 @@ const vouchers = [
     price: "225",
     features: [
       "Valid for 12 months from purchase",
-      "Delivered instantly by email",
+      "Email delivery once payment is confirmed",
       "Printable gift card included",
       "Recipient books their own date",
       "Fully transferable to someone else",
@@ -39,6 +41,7 @@ const vouchers = [
 ];
 
 export default function VoucherPage() {
+  const voucherEnabled = voucherSalesEnabled(process.env);
   return (
     <main className="min-h-screen">
       <Navigation />
@@ -66,10 +69,9 @@ export default function VoucherPage() {
               <div className="w-16 h-16 bg-black flex items-center justify-center mx-auto mb-6">
                 <Mail className="w-8 h-8 text-white" />
               </div>
-              <h3 className="text-xl font-bold mb-3">Instant delivery</h3>
+              <h3 className="text-xl font-bold mb-3">Email delivery</h3>
               <p className="text-gray-600">
-                Ordered at 11pm on Christmas Eve? Delivered by email in minutes. 
-                Print it, wrap it, done. No postage. No delay.
+                We send your printable voucher by email once payment and delivery are confirmed. Contact the studio if you need it for a specific date.
               </p>
             </div>
             <div className="text-center">
@@ -89,7 +91,7 @@ export default function VoucherPage() {
               <h3 className="text-xl font-bold mb-3">Fully transferable</h3>
               <p className="text-gray-600">
                 If their plans change, they can pass it to someone else. 
-                The value never expires. It is not wasted.
+                The voucher remains valid until its stated expiry date.
               </p>
             </div>
           </div>
@@ -123,12 +125,10 @@ export default function VoucherPage() {
                     </li>
                   ))}
                 </ul>
-                <CheckoutButton
+                {voucherEnabled ? <CheckoutButton
                   priceKey={v.name.includes("Extended") ? "voucher_extended_family" : "voucher_family_circle"}
                   className="w-full text-center py-4 font-semibold transition-colors bg-red-600 text-white hover:bg-red-700"
-                >
-                  Buy This Voucher
-                </CheckoutButton>
+                >Buy This Voucher</CheckoutButton> : <a href={`mailto:hello@streamtoday.co.uk?subject=${encodeURIComponent(v.name + " enquiry")}`} className="block w-full text-center py-4 font-semibold bg-red-600 text-white hover:bg-red-700">Enquire About This Voucher</a>}
               </div>
             ))}
           </div>
@@ -177,14 +177,14 @@ export default function VoucherPage() {
             The best gifts are the ones<br />they never forget.
           </h2>
           <p className="text-xl text-gray-400 mb-10 max-w-2xl mx-auto">
-            Buy now. Deliver in minutes. Keep forever.
+            Give them a memory they can keep forever.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/contact?subject=Gift%20Voucher%20Purchase"
               className="px-8 py-4 bg-red-600 hover:bg-red-700 text-white font-black uppercase tracking-widest transition-all text-center rounded-sm"
             >
-              Buy a Voucher
+              Enquire About a Voucher
             </Link>
             <Link
               href="/keepsakes"

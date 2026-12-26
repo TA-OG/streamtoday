@@ -3,6 +3,8 @@ import { Navigation } from "@/components/sections/Navigation";
 import { Footer } from "@/components/sections/Footer";
 import { Snowflake, Gift, Check, ArrowRight, Users, Monitor, Film, Mic } from "lucide-react";
 import { CheckoutButton } from "@/components/CheckoutButton";
+import { voucherSalesEnabled } from "@/lib/keepsakes/voucher-policy";
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Book Your Christmas Keepsake | StreamToday Nottingham",
@@ -62,6 +64,7 @@ const vouchers = [
 ];
 
 export default function BookPage() {
+  const voucherEnabled = voucherSalesEnabled(process.env);
   return (
     <main className="min-h-screen">
       <Navigation />
@@ -169,7 +172,7 @@ export default function BookPage() {
 
                 <ul className="space-y-2 mb-6">
                   {[
-                    "Delivered instantly by email",
+                    "Email delivery once payment is confirmed",
                     "Valid for 12 months",
                     "Printable gift card included",
                     "Fully transferable",
@@ -181,12 +184,10 @@ export default function BookPage() {
                   ))}
                 </ul>
 
-                <CheckoutButton
+                {voucherEnabled ? <CheckoutButton
                   priceKey={v.key}
                   className={`w-full text-center py-3.5 font-bold text-white rounded-lg transition-colors ${v.colour === "red" ? "bg-red-700 hover:bg-red-800" : "bg-green-700 hover:bg-green-800"}`}
-                >
-                  Buy {v.name}
-                </CheckoutButton>
+                >Buy {v.name}</CheckoutButton> : <a href={`mailto:hello@streamtoday.co.uk?subject=${encodeURIComponent(v.name + " enquiry")}`} className="block w-full text-center py-3.5 font-bold text-white rounded-lg bg-red-700 hover:bg-red-800">Enquire about {v.name}</a>}
               </div>
             ))}
           </div>
